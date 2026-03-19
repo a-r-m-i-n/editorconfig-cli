@@ -64,7 +64,7 @@ This line has trailing tabs ->		' . '
         $this->assertStringContainsString('Line 3: Expected 0 or 4 spaces, found 3', $commandTester->getDisplay());
         $this->assertStringContainsString('Line 4: Expected 0 or 4 spaces, found 2', $commandTester->getDisplay());
         $this->assertStringContainsString('Line 5: Expected 4 or 8 spaces, found 5', $commandTester->getDisplay());
-        $this->assertStringContainsString('Line 6: Max line length (80 chars) exceeded by 123 chars', $commandTester->getDisplay());
+        $this->assertStringContainsString('Line 6: Max line length exceeded (expected: 80 chars, actual: 123 chars)', $commandTester->getDisplay());
         $this->assertStringContainsString('Line 8: Trailing whitespaces found', $commandTester->getDisplay());
         $this->assertStringContainsString('Line 9: Trailing whitespaces found', $commandTester->getDisplay());
         $this->assertStringContainsString('Found 10 issues in 1 file', $commandTester->getDisplay());
