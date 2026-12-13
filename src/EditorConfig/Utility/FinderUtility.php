@@ -7,6 +7,7 @@ namespace Armin\EditorconfigCli\EditorConfig\Utility;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\Iterator\FilenameFilterIterator;
 use Symfony\Component\Finder\SplFileInfo as FinderSplFileInfo;
+use Symfony\Component\Process\Process;
 
 class FinderUtility
 {
@@ -57,7 +58,14 @@ class FinderUtility
      */
     protected static function buildGitOnlyFinder(string $workingDir, string $gitOnlyCommand, array $names): Finder
     {
-        exec('cd ' . $workingDir . ' && ' . $gitOnlyCommand . ' 2>&1', $result, $returnCode);
+        $process = Process::fromShellCommandline($gitOnlyCommand . ' 2>&1', $workingDir, timeout: null);
+        $returnCode = $process->run();
+        $result = explode("\n", $process->getOutput());
+        if ('' === end($result)) {
+            array_pop($result);
+        }
+        $result = array_map('rtrim', $result);
+
         if (0 !== $returnCode) {
             throw new \RuntimeException('Git binary returned error code ' . $returnCode . ' with the following output:' . PHP_EOL . PHP_EOL . implode(PHP_EOL, $result), $returnCode);
         }
