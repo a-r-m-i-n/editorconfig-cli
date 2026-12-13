@@ -252,7 +252,7 @@ class Application extends SingleCommandApplication
         // Start the scan
         $fileResults = $this->scanner->scan($finder, $strict, $callback, $this->isVerbose);
 
-        if (!$noProgress && $progressBar) {
+        if (null !== $progressBar) {
             // Progress bar
             $progressBar->setFormat(' %current%/%max% [%bar%] %percent:3s%%');
             $progressBar->finish();
