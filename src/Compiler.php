@@ -63,6 +63,7 @@ class Compiler
                ->in(__DIR__ . '/../vendor/symfony/deprecation-contracts')
                ->in(__DIR__ . '/../vendor/symfony/finder')
                ->in(__DIR__ . '/../vendor/symfony/mime')
+               ->in(__DIR__ . '/../vendor/symfony/process')
                ->in(__DIR__ . '/../vendor/symfony/polyfill-*')
                ->in(__DIR__ . '/../vendor/symfony/service-contracts')
                ->in(__DIR__ . '/../vendor/symfony/string')
