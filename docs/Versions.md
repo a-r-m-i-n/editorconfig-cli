@@ -7,6 +7,10 @@ Link to releases: https://github.com/a-r-m-i-n/editorconfig-cli/releases
 
 ## Versions
 
+### 1.8.2
+
+- [BUGFIX] Fix OS command injection through the working-directory path in `--git-only` mode
+
 ### 1.8.1
 
 - [TASK] Add +x flag to bin/ec binary

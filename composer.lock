@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cdbccaae75562d33b31577d0985e11a5",
+    "content-hash": "a74494226a8c1d99d9272e621bf3059e",
     "packages": [
         {
             "name": "idiosyncratic/editorconfig",
