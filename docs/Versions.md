@@ -7,6 +7,10 @@ Link to releases: https://github.com/a-r-m-i-n/editorconfig-cli/releases
 
 ## Versions
 
+### 2.2.2
+
+- [BUGFIX] Fix OS command injection through the working-directory path in `--git-only` mode
+
 ### 2.2.1
 
 - [TASK] Add support for Symfony 8.x
