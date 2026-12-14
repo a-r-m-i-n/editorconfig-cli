@@ -40,7 +40,7 @@ class IndentionRule extends Rule
                 continue;
             }
 
-            if ('tab' === $this->style && str_starts_with($beginningWhitespaces, ' ')) {
+            if ('tab' === $this->style && str_starts_with($beginningWhitespaces, ' ') && !$this->isBlockCommentLine($line)) {
                 $this->addError($lineCount, 'Expected indention style "tab" but found "spaces"');
                 $lineValid = false;
             }
@@ -76,6 +76,10 @@ class IndentionRule extends Rule
             $beginningWhitespaces = preg_replace('/^([\t\s].*?)\S.*/', '$1', $line);
 
             if (empty($line) || $beginningWhitespaces === $line || null === $beginningWhitespaces) {
+                continue;
+            }
+
+            if ('tab' === $this->style && $this->isBlockCommentLine($line)) {
                 continue;
             }
 
@@ -118,6 +122,15 @@ class IndentionRule extends Rule
         }
 
         return implode($lineEnding, $lines);
+    }
+
+    /**
+     * Block comments starting at column 0 continue with " *", which is allowed with tab indention.
+     * Block comments indented with tabs ("\t *") start with a tab and are valid anyway.
+     */
+    private function isBlockCommentLine(string $line): bool
+    {
+        return !$this->strict && str_starts_with($line, ' *');
     }
 
     private function getUnfixableException(int $errorCode): UnfixableException
