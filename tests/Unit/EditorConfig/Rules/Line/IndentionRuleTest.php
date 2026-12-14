@@ -37,6 +37,31 @@ class IndentionRuleTest extends TestCase
         }
     }
 
+    public function testBlockCommentLinesAreAllowedWithTabIndention(): void
+    {
+        $blockComments = "<?php\n/**\n * Class comment\n */\nclass Foo\n{\n\t/**\n\t * Method comment\n\t */\n\tpublic function bar(): void {}\n}\n";
+
+        foreach ([null, 0, 4] as $indentSize) {
+            $subject = new IndentionRule('dummy/path/file.php', $blockComments, 'tab', $indentSize);
+            $this->assertTrue($subject->isValid(), $subject->getErrorsAsText());
+        }
+
+        $mixed = "/*\n * Block comment\n */\n    Space indention\n";
+        $subject = new IndentionRule('dummy/path/file.css', $mixed, 'tab', 4);
+        $this->assertFalse($subject->isValid());
+        $this->assertSame('Line 4: Expected indention style "tab" but found "spaces"', $subject->getErrorsAsText());
+    }
+
+    public function testBlockCommentLinesAreNotAllowedWithTabIndentionInStrictMode(): void
+    {
+        $blockComment = "/**\n * Class comment\n */\n";
+        $subject = new IndentionRule('dummy/path/file.php', $blockComment, 'tab', 4, true);
+        $this->assertFalse($subject->isValid());
+        $this->assertCount(2, $subject->getErrors());
+        $this->assertSame(2, $subject->getErrors()[0]->getLine());
+        $this->assertSame(3, $subject->getErrors()[1]->getLine());
+    }
+
     public function testDetectWrongStrictModeIndentationsCorrectly(): void
     {
         $subject = new IndentionRule('dummy/path/file.txt', "    Non Trailing\n    Non Trailing\n    Non Trailing\n", 'space', 4, true);
@@ -118,6 +143,22 @@ class IndentionRuleTest extends TestCase
         $correText = ":root {\n  --primary: #720058;\n\n    --secondary: #f00;\n\n  --variable: #00f;\n\n   --tertiary: #0f0;\n   --black: #000;\n\n\n  }";
         $result = $subject->fixContent($wrongText);
         $this->assertSame($correText, $result, $result);
+    }
+
+    public function testFixingIndentionKeepsBlockCommentLines(): void
+    {
+        $text = "/**\n * Class comment\n */\nclass Foo\n{\n    public \$bar;\n}\n";
+        $correctText = "/**\n * Class comment\n */\nclass Foo\n{\n\tpublic \$bar;\n}\n";
+
+        $subject = new IndentionRule('dummy/path/file.php', $text, 'tab', 4);
+        $result = $subject->fixContent($text);
+        $this->assertSame($correctText, $result, $result);
+
+        // No indent_size needed, as the block comment lines are not touched
+        $blockComment = "/**\n * Class comment\n */\n";
+        $subject = new IndentionRule('dummy/path/file.php', $blockComment, 'tab', null);
+        $result = $subject->fixContent($blockComment);
+        $this->assertSame($blockComment, $result, $result);
     }
 
     public function testThrowUnfixableExceptionIfNoIndentSizeIsGivenForTab(): void
