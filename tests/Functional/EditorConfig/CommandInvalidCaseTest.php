@@ -83,7 +83,7 @@ This line has trailing tabs ->      ' . '
         $this->assertStringContainsString('This file has line ending "lf" given, but "crlf" is expected', $commandTester->getDisplay());
         $this->assertStringContainsString('This file has trailing whitespaces', $commandTester->getDisplay());
         $this->assertStringContainsString('Line 2: Expected indention style "space" but found "tabs"', $commandTester->getDisplay());
-        $this->assertStringContainsString('Line 6: Max line length (80 chars) exceeded by 123 chars', $commandTester->getDisplay());
+        $this->assertStringContainsString('Line 6: Max line length exceeded (expected: 80 chars, actual: 123 chars)', $commandTester->getDisplay());
         $this->assertStringContainsString('Line 8: Trailing whitespaces found', $commandTester->getDisplay());
         $this->assertStringContainsString('Line 9: Trailing whitespaces found', $commandTester->getDisplay());
         $this->assertStringContainsString('This file has no final new line given', $commandTester->getDisplay());

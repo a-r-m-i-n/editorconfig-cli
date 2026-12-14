@@ -39,7 +39,7 @@ class CommandSkippingRulesTest extends AbstractTestCase
         $this->assertSame(2, $commandTester->getStatusCode());
         $this->assertStringContainsString(DIRECTORY_SEPARATOR . 'invalid.txt [2]', $commandTester->getDisplay());
         $this->assertStringContainsString('This file has trailing whitespaces', $commandTester->getDisplay());
-        $this->assertStringContainsString('Max line length (70 chars) exceeded by 90 chars', $commandTester->getDisplay());
+        $this->assertStringContainsString('Max line length exceeded (expected: 70 chars, actual: 90 chars)', $commandTester->getDisplay());
         $this->assertStringContainsString(DIRECTORY_SEPARATOR . 'invalid2.txt [1]', $commandTester->getDisplay());
         $this->assertStringContainsString('This file has no final new line given', $commandTester->getDisplay());
 
