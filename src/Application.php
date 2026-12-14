@@ -365,16 +365,17 @@ class Application extends SingleCommandApplication
 
         $skippingRules = ArrayUtility::flattenSeparatedValues($skippingRules);
 
+        $replacements = [
+            'char' => 'charset',
+            'eol' => 'end_of_line',
+            'size' => 'indent_size',
+            'style' => 'indent_style',
+            'tab' => 'tab_width',
+            'newline' => 'insert_final_newline',
+            'trim' => 'trim_trailing_whitespace',
+        ];
+
         foreach ($skippingRules as $index => $skipRule) {
-            $replacements = [
-                'char' => 'charset',
-                'eol' => 'end_of_line',
-                'indent_size' => 'size',
-                'indent_style' => 'style',
-                'tab' => 'tab_width',
-                'newline' => 'insert_final_newline',
-                'trim' => 'trim_trailing_whitespace',
-            ];
             if (array_key_exists($skipRule, $replacements)) {
                 $skippingRules[$index] = $replacements[$skipRule];
             }
